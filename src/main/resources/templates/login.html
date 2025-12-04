@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Login</title></head>
+<body>
+
+<h2>Login</h2>
+
+<form th:action="@{/doLogin}" method="post">
+    Username: <input name="username"><br>
+    Password: <input type="password" name="password"><br>
+    
+    <div th:if="${param.error}" style="color:red;">
+        Invalid username or password!
+    </div>
+    
+    <div th:if="${param.logout}" style="color:green;">
+        You have been successfully logged out.
+    </div>
+    
+    <button type="submit">Login</button>
+</form>
+
+ 
+</body>
+</html>

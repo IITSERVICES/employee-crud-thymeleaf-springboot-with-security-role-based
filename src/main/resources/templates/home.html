@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Home</title>
+</head>
+<body>
+
+<h2>Welcome Home</h2>
+
+<p>Hello, <b th:text="${#authentication.name}"></b></p>
+
+<!-- ADMIN MENU -->
+<div sec:authorize="hasRole('ADMIN')">
+    <h3>Admin Menu</h3>
+    <ul>
+        <li><a th:href="@{/employees/add}">Add Employee</a></li>
+        <li><a th:href="@{/employees}">View Employees</a></li>
+    </ul>
+</div>
+
+<!-- USER MENU -->
+<div sec:authorize="hasRole('USER')">
+    <h3>User Menu</h3>
+    <ul>
+        <li><a th:href="@{/employees/list}">View Employees</a></li>
+    </ul>
+</div>
+
+<br>
+<a th:href="@{/logout}">Logout</a>
+
+</body>
+</html>

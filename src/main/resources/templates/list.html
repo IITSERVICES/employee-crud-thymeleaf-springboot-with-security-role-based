@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Employee List</title>
+</head>
+<body>
+
+<h2>Employee List</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Salary</th>
+        <th sec:authorize="hasRole('ADMIN')">Actions</th>
+    </tr>
+
+    <tr th:each="emp : ${employees}">
+        <td th:text="${emp.id}"></td>
+        <td th:text="${emp.name}"></td>
+        <td th:text="${emp.salary}"></td>
+
+        <!-- ADMIN ONLY ACTIONS -->
+        <td sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/employees/edit/{id}(id=${emp.id})}">Edit</a> |
+            <a th:href="@{/employees/delete/{id}(id=${emp.id})}"
+               onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+<a th:href="@{/home}">Back to Home</a>
+
+</body>
+</html>
